@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>뽀요픽 · 예비 아빠의 출산준비 제품 번호</title>
+<meta name="description" content="예비 아빠가 직접 정리한 출산준비물 번호 리스트. 영상에서 말한 번호를 찾아보세요.">
+<meta property="og:title" content="뽀요픽 · 출산준비 제품 번호 리스트">
+<meta property="og:description" content="영상에서 말한 번호를 찾아보세요. 예비 아빠가 직접 정리했어요.">
+<style>
+  :root {
+    --bg: #fbf7f2; --card: #ffffff; --ink: #2b2622; --muted: #7a7068; --line: #ece4da;
+    --accent: #e8735a; --accent-ink: #ffffff; --soft: #fdeee8;
+    --new: #2f7d5b; --newbg: #e6f3ec; --used: #8a6d1f; --usedbg: #fbf1d6; --check: #5d5aa6; --checkbg: #ecebf8;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    word-break: keep-all; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  header { text-align: center; padding: 8px 0 12px; }
+  .logo { width: 56px; height: 56px; border-radius: 50%; background: var(--soft); display: grid; place-items: center;
+    margin: 0 auto 10px; font-size: 28px; }
+  h1 { font-size: 21px; margin: 0; letter-spacing: -0.02em; }
+  .by { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .disclosure { font-size: 12.5px; color: var(--muted); background: #f3ece4; border-radius: 10px; padding: 8px 12px; margin: 12px 0 0; text-align: center; }
+  .search { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 12px 0 8px; }
+  .search input { width: 100%; font-size: 17px; padding: 13px 16px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink); outline: none; }
+  .search input:focus { border-color: var(--accent); }
+  .tabs { display: flex; gap: 6px; overflow-x: auto; padding: 8px 0 2px; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { flex: none; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 7px 13px; font-size: 14px; cursor: pointer; }
+  .tab[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  h2 { font-size: 14px; color: var(--muted); font-weight: 600; margin: 22px 4px 8px; }
+  .list { display: grid; gap: 8px; }
+  a.item { display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 12px; text-decoration: none; color: inherit;
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px 12px 12px; min-height: 64px; }
+  a.item:active { transform: scale(0.99); background: #fffaf7; }
+  .no { width: 52px; height: 52px; border-radius: 14px; background: var(--soft); color: var(--accent); display: grid; place-items: center;
+    font-weight: 800; font-size: 20px; font-variant-numeric: tabular-nums; }
+  .name { font-weight: 700; font-size: 16.5px; line-height: 1.3; }
+  .tip { color: var(--muted); font-size: 13.5px; margin-top: 3px; line-height: 1.4; }
+  .badge { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 7px; border-radius: 6px; margin-left: 6px; vertical-align: 2px; }
+  .b-새것 { color: var(--new); background: var(--newbg); }
+  .b-당근 { color: var(--used); background: var(--usedbg); }
+  .b-조건 { color: var(--check); background: var(--checkbg); }
+  .go { color: var(--accent); font-weight: 700; font-size: 14px; white-space: nowrap; }
+  .hit { outline: 2.5px solid var(--accent); }
+  .empty { text-align: center; color: var(--muted); padding: 32px 0; }
+  .cta { display: block; text-align: center; text-decoration: none; margin: 28px 0 0; padding: 16px; border-radius: 16px;
+    background: var(--ink); color: #fff; font-weight: 700; }
+  .cta small { display: block; font-weight: 400; opacity: .75; margin-top: 2px; }
+  footer { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 24px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo" aria-hidden="true">🍼</div>
+    <h1>예비 아빠의 출산준비 제품 번호</h1>
+    <div class="by">by @ppoyopick.zip · 영상에서 말한 번호를 찾아보세요</div>
+    <p class="disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </header>
+
+  <div class="search">
+    <input id="q" type="search" inputmode="search" placeholder="번호나 제품 이름 (예: 12, 카시트)" autocomplete="off" aria-label="번호 또는 제품 이름 검색">
+    <div class="tabs" id="tabs" role="toolbar" aria-label="시기별 보기"></div>
+  </div>
+
+  <main id="out"></main>
+
+  <a class="cta" href="https://docs.google.com/spreadsheets/d/1KQMOO40P7hctUcsKRcR-73ZiL99oaSPeo1MKUltxl2A/copy" target="_blank" rel="noopener">📋 출산준비물 전체 체크리스트 받기<small>구글 시트 · 내 드라이브에 사본 저장</small></a>
+
+  <footer>
+    제품 33개 · 병원·조리원 안내문이 이 목록보다 우선이에요.<br>
+    이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+  </footer>
+</div>
+
+<script>
+const ITEMS = [{"no": 1, "name": "신생아 카시트", "group": "출산 전 준비", "used": "새것", "tip": "퇴원하는 날부터 필요해요. 차에 미리 설치 연습하기", "url": "https://link.coupang.com/a/jyhOdAKGS5"}, {"no": 2, "name": "아기 침대·매트리스", "group": "출산 전 준비", "used": "프레임만 당근", "tip": "단단하고 평평한 매트리스 + 꼭 맞는 시트. 베개·범퍼·인형은 빼기", "url": "https://link.coupang.com/a/jyhX74Bu0q"}, {"no": 3, "name": "매트리스 시트", "group": "출산 전 준비", "used": "새것", "tip": "세탁 주기 생각해서 여벌까지", "url": "https://link.coupang.com/a/jzsGKeq8OG"}, {"no": 4, "name": "배냇저고리·속싸개", "group": "출산 전 준비", "used": "", "tip": "미리 세탁해 두기. 장식·목 끈 있는 옷은 피하기", "url": "https://link.coupang.com/a/jyh0jV9W1c"}, {"no": 5, "name": "신생아 기저귀", "group": "출산 전 준비", "used": "", "tip": "사이즈가 금방 바뀌니 1팩만. 병원 제공 여부 확인", "url": "https://link.coupang.com/a/jyhTJFR7T2"}, {"no": 6, "name": "가제 손수건", "group": "출산 전 준비", "used": "", "tip": "수유·트림 때 계속 써요", "url": "https://link.coupang.com/a/jyh3xWBXps"}, {"no": 7, "name": "젖병·젖꼭지·젖병솔", "group": "출산 전 준비", "used": "새것", "tip": "입에 직접 닿는 건 새것으로", "url": "https://link.coupang.com/a/jyh46c7Lqe"}, {"no": 8, "name": "젖병 소독기", "group": "출산 전 준비", "used": "조건 확인", "tip": "중고라면 램프 교체 시기·내부 냄새 확인", "url": "https://link.coupang.com/a/jyjgrI2msK"}, {"no": 9, "name": "온습도계", "group": "출산 전 준비", "used": "", "tip": "겨울엔 특히. 실내 22~24도 권장", "url": "https://link.coupang.com/a/jyicFFFIdM"}, {"no": 10, "name": "수면조끼", "group": "출산 전 준비", "used": "", "tip": "겨울엔 이불 대신 입혀요", "url": "https://link.coupang.com/a/jyie6ZozaC"}, {"no": 11, "name": "산모 패드 (대형)", "group": "출산가방", "used": "", "tip": "병원 제공 여부 먼저 확인", "url": "https://link.coupang.com/a/jyigE5sToO"}, {"no": 12, "name": "수유 브라·나시", "group": "출산가방", "used": "", "tip": "2~3개", "url": "https://link.coupang.com/a/jzsMgA59kj"}, {"no": 13, "name": "수유패드", "group": "출산가방", "used": "", "tip": "", "url": "https://link.coupang.com/a/jzsQimORUW"}, {"no": 14, "name": "유두 크림", "group": "출산가방", "used": "", "tip": "", "url": "https://link.coupang.com/a/jzsVKaLoSi"}, {"no": 15, "name": "빨대 텀블러", "group": "출산가방", "used": "", "tip": "누워서도 마실 수 있게", "url": "https://link.coupang.com/a/jzsZAco0Ps"}, {"no": 16, "name": "퇴원용 신생아 옷", "group": "출산가방", "used": "", "tip": "배냇저고리 또는 우주복 2벌", "url": "https://link.coupang.com/a/jyis8v6weW"}, {"no": 17, "name": "모자·손싸개", "group": "출산가방", "used": "", "tip": "", "url": "https://link.coupang.com/a/jyilXGGveu"}, {"no": 18, "name": "겉싸개·퇴원용 담요", "group": "출산가방", "used": "", "tip": "계절 맞춰서", "url": "https://link.coupang.com/a/jyio8D1YXY"}, {"no": 19, "name": "수유 쿠션", "group": "조리원", "used": "당근 OK", "tip": "조리원·병원 제공 여부 확인. 커버 세탁되면 중고도 괜찮아요", "url": "https://link.coupang.com/a/jyivySBAke"}, {"no": 20, "name": "유축기", "group": "조리원", "used": "조건 확인", "tip": "보건소·병원 대여 먼저 확인. 몸에 닿는 부품은 새것", "url": "https://link.coupang.com/a/jyixcbcVdk"}, {"no": 21, "name": "아기 욕조·목욕용품", "group": "집에 온 뒤", "used": "", "tip": "집에 오면 바로 필요해요", "url": "https://link.coupang.com/a/jyizT6hE72"}, {"no": 22, "name": "물티슈 대용량", "group": "집에 온 뒤", "used": "", "tip": "", "url": "https://link.coupang.com/a/jyiBwtOB0m"}, {"no": 23, "name": "분유포트·분유제조기", "group": "집에 온 뒤", "used": "새것", "tip": "물·분유가 닿는 내부 위생 때문에 새것으로", "url": "https://link.coupang.com/a/jzrQZ7QObI"}, {"no": 24, "name": "백색소음기·분유쉐이커", "group": "집에 온 뒤", "used": "당근 OK", "tip": "작동 여부·충전 단자만 확인", "url": "https://link.coupang.com/a/jzr7IvJKfc"}, {"no": 25, "name": "체온계", "group": "집에 온 뒤", "used": "조건 확인", "tip": "정확도가 핵심. 커버는 새것", "url": "https://link.coupang.com/a/jzsglGRfLU"}, {"no": 26, "name": "모빌·아기체육관", "group": "집에 온 뒤", "used": "당근 OK", "tip": "짧게 써요. 작동 여부·건전지 누액 확인", "url": "https://link.coupang.com/a/jzrYUi1Hwq"}, {"no": 27, "name": "애착인형", "group": "집에 온 뒤", "used": "새것", "tip": "입에 물고 자는 거라 새것으로", "url": "https://link.coupang.com/a/jzrVTT3aMu"}, {"no": 28, "name": "디럭스 유모차", "group": "외출할 때", "used": "당근 OK", "tip": "가격 차이가 커요. 브레이크·접힘·바퀴 확인", "url": "https://link.coupang.com/a/jyiEFJhIdM"}, {"no": 29, "name": "휴대용 유모차", "group": "외출할 때", "used": "조건 확인", "tip": "접힘·브레이크 상태가 중요", "url": "https://link.coupang.com/a/jzryJU1of6"}, {"no": 30, "name": "아기띠", "group": "외출할 때", "used": "조건 확인", "tip": "중고라면 버클·박음질·제조연월·리콜 조회", "url": "https://link.coupang.com/a/jzr59RIy9A"}, {"no": 31, "name": "기저귀 가방", "group": "외출할 때", "used": "", "tip": "", "url": "https://link.coupang.com/a/jzs3A6CTu0"}, {"no": 32, "name": "쏘서·점퍼루·바운서", "group": "조금 더 커서", "used": "당근 OK", "tip": "부피 크고 짧게 써요. 벨트·고정 부위 확인", "url": "https://link.coupang.com/a/jzr2dkzBHE"}, {"no": 33, "name": "하이체어", "group": "조금 더 커서", "used": "조건 확인", "tip": "벨트·흔들림·트레이 고정 확인", "url": "https://link.coupang.com/a/jzserl4RRA"}];
+const GROUPS = ["출산 전 준비", "출산가방", "조리원", "집에 온 뒤", "외출할 때", "조금 더 커서"];
+const $ = s => document.querySelector(s);
+const out = $("#out"), q = $("#q"), tabs = $("#tabs");
+let group = "전체";
+
+function badge(u) {
+  if (!u) return "";
+  const k = u.startsWith("새것") ? "새것" : u.startsWith("당근") || u.includes("당근") ? "당근" : "조건";
+  return `<span class="badge b-${k}">${u}</span>`;
+}
+function esc(s) { return s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function card(i, hit) {
+  return `<a class="item${hit ? " hit" : ""}" href="${esc(i.url)}" target="_blank" rel="sponsored noopener" id="n${i.no}">
+    <span class="no">${i.no}</span>
+    <span><span class="name">${esc(i.name)}</span>${badge(esc(i.used))}${i.tip ? `<div class="tip">${esc(i.tip)}</div>` : ""}</span>
+    <span class="go">보기 ›</span></a>`;
+}
+function render() {
+  const term = q.value.trim().replace(/[\[\]번#\s]/g, "");
+  let list = ITEMS;
+  if (term) {
+    const n = /^\d+$/.test(term) ? +term : null;
+    list = ITEMS.filter(i => n !== null ? String(i.no).startsWith(term) : (i.name + i.tip).replace(/\s/g, "").includes(term));
+    out.innerHTML = list.length ? `<div class="list">${list.map(i => card(i, n !== null && i.no === n)).join("")}</div>`
+                                : `<p class="empty">찾는 번호가 없어요. 번호를 다시 확인해 주세요.</p>`;
+    return;
+  }
+  const gs = group === "전체" ? GROUPS : [group];
+  out.innerHTML = gs.map(g => {
+    const items = list.filter(i => i.group === g);
+    return items.length ? `<h2>${esc(g)}</h2><div class="list">${items.map(i => card(i)).join("")}</div>` : "";
+  }).join("");
+}
+["전체", ...GROUPS].forEach(g => {
+  const b = document.createElement("button");
+  b.className = "tab"; b.textContent = g; b.setAttribute("aria-pressed", g === group);
+  b.onclick = () => { group = g; q.value = ""; tabs.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-pressed", t === b)); render(); };
+  tabs.appendChild(b);
+});
+q.addEventListener("input", render);
+// 주소 끝에 #12 를 붙이면 바로 12번을 보여줌
+const h = decodeURIComponent(location.hash.slice(1));
+if (h) q.value = h;
+render();
+</script>
+</body>
+</html>
