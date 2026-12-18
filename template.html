@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -102,7 +102,7 @@ function render() {
   let list = ITEMS;
   if (term) {
     const n = /^\d+$/.test(term) ? +term : null;
-    list = ITEMS.filter(i => n !== null ? String(i.no).startsWith(term) : (i.name + i.tip).replace(/\s/g, "").includes(term));
+    list = ITEMS.filter(i => n !== null ? String(i.no).startsWith(term) : (i.name + i.tip + i.group).replace(/\s/g, "").includes(term));
     out.innerHTML = list.length ? `<div class="list">${list.map(i => card(i, n !== null && i.no === n)).join("")}</div>`
                                 : `<p class="empty">찾는 번호가 없어요. 번호를 다시 확인해 주세요.</p>`;
     return;
