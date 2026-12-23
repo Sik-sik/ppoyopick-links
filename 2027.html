@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>2027 지원금·신청 마감 | 뽀요픽</title>
+<meta name="description" content="2027년에 바뀌는 출산·육아 지원금과 신청 마감일 정리, 마감일 계산기" />
+<meta property="og:title" content="2027년 지원금·신청 마감 정리" />
+<meta property="og:description" content="출생일만 넣으면 우리 아기 마감일이 바로 나와요" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body {
+    margin: 0;
+    background: #FDF8F0;
+    color: #3E3530;
+    font-family: "Gowun Dodum", "Apple SD Gothic Neo", sans-serif;
+    font-size: 16.5px;
+    line-height: 1.65;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+    overflow-x: clip;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px 72px; position: relative; overflow-x: clip; }
+  h1, h2, h3, .jua { font-family: "Jua", "Gowun Dodum", sans-serif; font-weight: 400; }
+  a { color: #D96C3F; text-decoration: underline; text-underline-offset: 3px; word-break: break-all; }
+  a:hover { color: #B95426; }
+
+  /* hero */
+  .hero { position: relative; padding: 44px 0 8px; }
+  .hero::before {
+    content: ""; position: absolute; top: -110px; right: -130px;
+    width: 320px; height: 320px; border-radius: 50%; background: #FCE8D6; z-index: 0;
+  }
+  .hero::after {
+    content: ""; position: absolute; bottom: -60px; left: -160px;
+    width: 260px; height: 260px; border-radius: 50%; background: #E2F0E4; z-index: 0;
+  }
+  .hero > * { position: relative; z-index: 1; }
+  .badge {
+    display: inline-block; background: #F28A60; color: #fff;
+    font-family: "Jua", sans-serif; font-size: 15px;
+    padding: 5px 16px; border-radius: 999px; letter-spacing: .02em;
+  }
+  h1 { font-size: clamp(34px, 8vw, 54px); line-height: 1.22; margin: 18px 0 12px; }
+  h1 .hl { color: #F28A60; background: linear-gradient(transparent 58%, #FCE8D6 58%); padding: 0 4px; }
+  .hero p.lead { font-size: 18px; margin: 0 0 6px; max-width: 640px; }
+  .asof { color: #8A7B70; font-size: 14.5px; margin: 10px 0 0; }
+
+  .key3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 26px 0 8px; }
+  .key3 .k {
+    background: #fff; border-radius: 20px; padding: 18px 18px 14px;
+    box-shadow: 0 2px 14px rgba(62,53,48,.06);
+  }
+  .key3 .k .n { font-family: "Jua", sans-serif; color: #F28A60; font-size: 15px; }
+  .key3 .k .t { font-family: "Jua", sans-serif; font-size: 20px; line-height: 1.35; margin: 4px 0 6px; }
+  .key3 .k p { margin: 0; font-size: 14.5px; color: #6B5D53; line-height: 1.55; }
+
+  /* nav chips */
+  nav.chips {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; flex-wrap: wrap; gap: 8px;
+    padding: 14px 0 12px; margin-top: 18px;
+    background: linear-gradient(#FDF8F0 82%, rgba(253,248,240,0));
+  }
+  nav.chips a {
+    text-decoration: none; color: #3E3530; background: #fff;
+    border: 1.5px solid #F0E2D2; border-radius: 999px;
+    padding: 8px 16px; font-size: 15px; min-height: 38px;
+    display: inline-flex; align-items: center;
+  }
+  nav.chips a:hover { border-color: #F28A60; color: #D96C3F; }
+
+  section { margin-top: 52px; scroll-margin-top: 76px; }
+  h2 { font-size: clamp(26px, 5.5vw, 34px); margin: 0 0 6px; line-height: 1.3; }
+  h2 .dot { color: #F28A60; }
+  .sec-lead { color: #6B5D53; margin: 0 0 20px; max-width: 680px; }
+
+  /* calculator */
+  .calc {
+    background: #3E3530; color: #FDF8F0; border-radius: 24px;
+    padding: 26px 24px 22px; position: relative; overflow: hidden;
+  }
+  .calc::before {
+    content: ""; position: absolute; top: -90px; right: -70px;
+    width: 220px; height: 220px; border-radius: 50%; background: rgba(242,138,96,.28);
+  }
+  .calc > * { position: relative; }
+  .calc h2 { color: #fff; }
+  .calc .sec-lead { color: #D8C9BC; }
+  .calc-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+  .calc label { display: block; font-size: 14.5px; color: #D8C9BC; margin-bottom: 6px; }
+  .calc input[type="date"] {
+    font-family: inherit; font-size: 17px; color: #3E3530;
+    background: #fff; border: none; border-radius: 14px;
+    padding: 12px 16px; min-height: 50px;
+  }
+  .calc button {
+    font-family: "Jua", sans-serif; font-size: 17px;
+    background: #F28A60; color: #fff; border: none; cursor: pointer;
+    border-radius: 14px; padding: 12px 26px; min-height: 50px;
+  }
+  .calc button:active { transform: scale(.98); }
+  .calc .hint { font-size: 14px; color: #B7A696; margin: 12px 0 0; }
+  #calcResult { margin-top: 20px; display: none; }
+  #calcResult.show { display: block; }
+  .verdict {
+    background: rgba(253,248,240,.1); border: 1.5px solid rgba(242,138,96,.55);
+    border-radius: 16px; padding: 16px 18px; margin-bottom: 16px;
+  }
+  .verdict .vt { font-family: "Jua", sans-serif; font-size: 20px; color: #FFB98F; margin: 0 0 4px; }
+  .verdict p { margin: 0; font-size: 15px; color: #F3E7D8; }
+  .dl { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .dl .d { background: rgba(253,248,240,.07); border-radius: 14px; padding: 13px 16px; }
+  .dl .d .name { font-size: 14.5px; color: #D8C9BC; }
+  .dl .d .date { font-family: "Jua", sans-serif; font-size: 19px; color: #fff; margin: 2px 0; }
+  .dl .d .rule { font-size: 13.5px; color: #B7A696; line-height: 1.5; }
+  .dl .d .dday { color: #FFB98F; font-size: 14px; }
+
+  /* timeline */
+  .tl { position: relative; margin: 8px 0 0; padding-left: 26px; }
+  .tl::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 3px; border-radius: 3px; background: #F3DFC9; }
+  .tl .ev { position: relative; padding: 0 0 22px; }
+  .tl .ev::before {
+    content: ""; position: absolute; left: -26px; top: 7px;
+    width: 13px; height: 13px; border-radius: 50%;
+    background: #F28A60; border: 3px solid #FDF8F0; box-shadow: 0 0 0 2px #F3DFC9;
+  }
+  .tl .ev.soft::before { background: #B9D8BE; }
+  .tl .when { font-family: "Jua", sans-serif; color: #D96C3F; font-size: 16px; }
+  .tl .what { font-family: "Jua", sans-serif; font-size: 19px; line-height: 1.4; }
+  .tl p { margin: 3px 0 0; color: #6B5D53; font-size: 15px; max-width: 640px; }
+
+  /* benefit cards */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+  .filters button {
+    font-family: inherit; font-size: 15px; cursor: pointer;
+    background: #fff; color: #3E3530; border: 1.5px solid #F0E2D2;
+    border-radius: 999px; padding: 8px 16px; min-height: 40px;
+  }
+  .filters button[aria-pressed="true"] { background: #F28A60; border-color: #F28A60; color: #fff; }
+  .card {
+    background: #fff; border-radius: 22px; padding: 24px 24px 18px;
+    margin-bottom: 16px; box-shadow: 0 2px 14px rgba(62,53,48,.06);
+  }
+  .card .head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 4px; }
+  .card h3 { font-size: 23px; margin: 0; line-height: 1.35; }
+  .status {
+    font-family: "Jua", sans-serif; font-size: 13.5px;
+    padding: 3px 12px; border-radius: 999px; white-space: nowrap;
+  }
+  .st-budget { background: #FCE8D6; color: #C05A28; }
+  .st-pending { background: #FFF3C9; color: #8A6D1A; }
+  .st-new { background: #E2F0E4; color: #3E7A4C; }
+  .st-same { background: #E4EEF7; color: #41688C; }
+  .ba { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: stretch; margin: 14px 0 6px; }
+  .ba .box { border-radius: 16px; padding: 14px 16px; }
+  .ba .before { background: #FAF3EA; }
+  .ba .after { background: #FDF0E6; }
+  .ba .box .lab { font-size: 13.5px; color: #8A7B70; margin-bottom: 3px; }
+  .ba .box .val { font-size: 15.5px; line-height: 1.6; }
+  .ba .box .val b { color: #C05A28; }
+  .ba .arrow { align-self: center; font-family: "Jua", sans-serif; color: #F28A60; font-size: 22px; }
+  .meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 18px; margin-top: 14px; }
+  .meta .m .lab { font-size: 13.5px; color: #8A7B70; }
+  .meta .m .val { font-size: 15px; line-height: 1.55; }
+  .src { margin-top: 14px; padding-top: 12px; border-top: 1.5px dashed #F0E2D2; font-size: 14px; color: #8A7B70; line-height: 1.7; }
+  .src a { font-size: 13.5px; }
+
+  /* deadline table -> stacked rows */
+  .rows { background: #fff; border-radius: 22px; padding: 8px 24px; box-shadow: 0 2px 14px rgba(62,53,48,.06); }
+  .row { display: grid; grid-template-columns: 200px 1fr; gap: 6px 22px; padding: 16px 0; border-bottom: 1.5px dashed #F0E2D2; }
+  .row:last-child { border-bottom: none; }
+  .row .rn { font-family: "Jua", sans-serif; font-size: 17.5px; line-height: 1.45; }
+  .row .rd { font-size: 15.5px; }
+  .row .rd .calc-f { color: #C05A28; }
+  .row .rd .miss { display: block; color: #8A7B70; font-size: 14.5px; margin-top: 2px; }
+
+  .note-box {
+    background: #FFF6E8; border-radius: 20px; padding: 20px 24px 14px; margin-top: 18px;
+  }
+  .note-box h3 { margin: 0 0 8px; font-size: 20px; }
+  .note-box ul, .plain-list { margin: 0; padding-left: 20px; }
+  .note-box li, .plain-list li { margin-bottom: 8px; font-size: 15.5px; }
+  .warn-box { background: #FDEEE6; }
+
+  .region-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .region { background: #fff; border-radius: 20px; padding: 20px 22px 14px; box-shadow: 0 2px 14px rgba(62,53,48,.06); }
+  .region h3 { margin: 0 0 6px; font-size: 20px; }
+  .region p { margin: 0 0 8px; font-size: 15px; color: #57493F; }
+  .region .src { margin-top: 10px; }
+
+  .myth { background: #fff; border-radius: 20px; padding: 20px 24px 12px; margin-bottom: 14px; box-shadow: 0 2px 14px rgba(62,53,48,.06); }
+  .myth .q { font-family: "Jua", sans-serif; font-size: 19px; margin: 0 0 4px; }
+  .myth .q .x { color: #E05B4B; }
+  .myth p { margin: 0 0 10px; font-size: 15.5px; color: #57493F; }
+
+  .sources { font-size: 14.5px; color: #6B5D53; }
+  .sources li { margin-bottom: 10px; }
+  footer { margin-top: 60px; color: #8A7B70; font-size: 14.5px; line-height: 1.8; }
+  footer .handle { font-family: "Jua", sans-serif; color: #C05A28; }
+
+  @media (max-width: 640px) {
+    .key3 { grid-template-columns: 1fr; }
+    .ba { grid-template-columns: 1fr; }
+    .ba .arrow { transform: rotate(90deg); justify-self: center; }
+    .meta { grid-template-columns: 1fr; }
+    .dl { grid-template-columns: 1fr; }
+    .row { grid-template-columns: 1fr; }
+    .region-grid { grid-template-columns: 1fr; }
+    .card, .rows { padding-left: 18px; padding-right: 18px; }
+    .calc { padding: 22px 18px 18px; }
+    .calc input[type="date"] { width: 100%; }
+    .calc-row > div { flex: 1 1 100%; }
+    .calc button { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="badge">예비 아빠의 출산 준비 노트</span>
+    <h1>2027년에 바뀌는<br /><span class="hl">지원금·신청 마감</span></h1>
+    <p class="lead">아동수당·부모급여·첫만남이용권이 <b>아동기본수당 + 아이맞이지원금</b>으로 통합되고, 2027년 1월 21일부터는 신청 없이 지급됩니다. 출생일이 어느 쪽에 걸리느냐에 따라 금액과 신청 방법이 완전히 달라져요.</p>
+    <p class="asof">공식 발표 기준 정리 · 확인 기준일 2026년 12월 23일 · 보건복지부·고용노동부·정책브리핑·정부24·고용24·지자체 보건소 출처</p>
+
+    <div class="key3">
+      <div class="k">
+        <div class="n">핵심 1</div>
+        <div class="t">2027년 1월 1일생부터 개편 적용</div>
+        <p>지급은 2027년 7월부터 시작하고, 1~6월생은 기존 급여를 먼저 받은 뒤 차액을 정산합니다. 2026년 12월 31일 이전 출생아는 현행 유지예요.</p>
+      </div>
+      <div class="k">
+        <div class="n">핵심 2</div>
+        <div class="t">1월 21일부터 신청 없이 지급</div>
+        <p>아동수당·부모급여·첫만남이용권 신청 절차가 폐지됩니다. 단, 2027년 1월 1~20일생은 종전처럼 출생일 포함 60일 내 직접 신청해야 해요.</p>
+      </div>
+      <div class="k">
+        <div class="n">핵심 3</div>
+        <div class="t">예산 확정, 법 개정은 진행 중</div>
+        <p>2026년 12월 2일 국회 예산 의결, 12월 3일 보건복지부 발표까지 확정됐지만 근거법인 아동수당법 개정안은 12월 23일 현재 본회의 의결 전입니다.</p>
+      </div>
+    </div>
+  </header>
+
+  <nav class="chips" aria-label="목차">
+    <a href="#calc">마감일 계산기</a>
+    <a href="#timeline">날짜별 일정</a>
+    <a href="#changes">2027년 달라지는 것</a>
+    <a href="#deadlines">신청 마감 규칙</a>
+    <a href="#regions">지역별 사례</a>
+    <a href="#unconfirmed">미확정·주의</a>
+    <a href="#sources">출처</a>
+  </nav>
+
+  <section id="calc" class="calc">
+    <h2>우리 아기 마감일 계산기</h2>
+    <p class="sec-lead">출생일(예정일이면 예정일)을 넣으면 신청·사용 마감일을 한 번에 계산해 드려요. 날짜는 이 화면에서만 계산되고 저장되지 않습니다.</p>
+    <div class="calc-row">
+      <div>
+        <label for="birthDate">출생일 또는 출산예정일</label>
+        <input type="date" id="birthDate" />
+      </div>
+      <button type="button" id="calcBtn">마감일 계산하기</button>
+    </div>
+    <p class="hint">60일 규칙은 출생일을 포함해 셉니다. 예를 들어 2026년 10월 25일생이면 2026년 12월 23일이 60일째예요.</p>
+    <div id="calcResult" aria-live="polite"></div>
+  </section>
+
+  <section id="timeline">
+    <h2>놓치면 안 되는 날짜<span class="dot">.</span></h2>
+    <p class="sec-lead">2026년 12월 23일 기준으로, 연말부터 2027년 여름까지 이어지는 일정입니다.</p>
+    <div class="tl">
+      <div class="ev">
+        <div class="when">2026년 12월 23일 전후</div>
+        <div class="what">60일 소급 마감, 지금 임박한 집이 있어요</div>
+        <p>2026년 10월 25일 전후 출생아는 부모급여·아동수당·기저귀 지원의 60일 소급 신청 마감이 임박했습니다. 2024년 12월생 첫만남이용권도 2년 사용기한 소멸이 가까워요.</p>
+      </div>
+      <div class="ev">
+        <div class="when">2026년 12월 28일</div>
+        <div class="what">출산전후휴가 급여 상한 행정예고 의견 제출 마감</div>
+        <p>상한 220만 원에서 225만 원으로 올리는 개정안의 의견 제출 기한입니다. 일반 부모의 신청 마감은 아니지만 금액이 확정되는 시점이에요.</p>
+      </div>
+      <div class="ev">
+        <div class="when">2026년 12월 31일</div>
+        <div class="what">개편 적용의 경계선</div>
+        <p>이날까지 출생한 아기는 개편 급여 대상이 아니고 현행 제도가 유지됩니다. 현행 출산전후휴가 급여 상한 고시의 효력도 이날 종료돼 2027년 확정 고시 확인이 필요해요. 서울시 무주택 출산가구 주거비(월 최대 30만 원, 2년 최대 720만 원, 출산 후 1년 이내·중위소득 180% 이하) 하반기 접수 마감도 이날로 알려졌으나 서울시 공고 원문 대조가 권장됩니다.</p>
+      </div>
+      <div class="ev">
+        <div class="when">2027년 1월 1일</div>
+        <div class="what">아동기본수당·아이맞이지원금 소급 적용 시작</div>
+        <p>이후 출생아부터 개편 대상입니다. 혼인지원금 대상 혼인신고의 경계도 이날이고, 기준중위소득 6.7% 인상도 적용돼요.</p>
+      </div>
+      <div class="ev">
+        <div class="when">2027년 1월 1일 ~ 1월 20일 출생아</div>
+        <div class="what">자동지급 시행 전이라 직접 신청해야 해요</div>
+        <p>출생일 포함 60일 내 신청해야 출생월부터 받습니다. 마감은 출생일 + 59일, 대략 2027년 3월 초·중순이에요.</p>
+      </div>
+      <div class="ev">
+        <div class="when">2027년 1월 21일</div>
+        <div class="what">아동수당·부모급여·첫만남이용권 자동지급 시행</div>
+        <p>신청 절차가 폐지되고 출생신고 자료로 출생월부터 지급됩니다. 계좌 확인 동의 절차는 남아 있어요.</p>
+      </div>
+      <div class="ev soft">
+        <div class="when">겨울방학 단기 육아휴직</div>
+        <div class="what">방학 사유는 시작 30일 전 신청</div>
+        <p>2027년 1월 중순 방학에 쓰려면 2026년 12월 중 신청 시점입니다.</p>
+      </div>
+      <div class="ev soft">
+        <div class="when">2027년 6월 ~ 7월</div>
+        <div class="what">신설 제도 시행과 개편 지급 개시</div>
+        <p>6월에는 고용보험 미적용자 육아수당과 저소득 가구 출산전후휴가 추가지원이 시행 예정이고, 7월에는 양육지원급여 개편 지급이 시작돼 1~6월생 차액이 정산됩니다. 혼인지원금은 하반기부터 신청·지급 예정이에요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="changes">
+    <h2>2027년에 달라지는 것<span class="dot">.</span></h2>
+    <p class="sec-lead">금액만 보지 말고 상태 배지를 함께 보세요. "예산 확정"과 "행정예고·공고 전"은 확정 정도가 다릅니다.</p>
+    <div class="filters" role="group" aria-label="상태별 보기">
+      <button type="button" data-filter="all" aria-pressed="true">전체</button>
+      <button type="button" data-filter="budget" aria-pressed="false">예산 확정</button>
+      <button type="button" data-filter="new" aria-pressed="false">신설</button>
+      <button type="button" data-filter="pending" aria-pressed="false">확정 전</button>
+      <button type="button" data-filter="same" aria-pressed="false">현행 유지</button>
+    </div>
+
+    <article class="card" data-status="budget">
+      <div class="head"><h3>아이맞이지원금</h3><span class="status st-budget">예산 확정 · 법 개정 진행 중</span></div>
+      <p style="margin:0;color:#6B5D53;font-size:15px;">첫만남이용권과 부모급여를 대체하는 새 제도입니다.</p>
+      <div class="ba">
+        <div class="box before"><div class="lab">2026년</div><div class="val">첫만남이용권 첫째 200만 원·둘째 이상 300만 원(바우처, 출생일로부터 2년 내 사용) + 부모급여 0세 월 100만 원·1세 월 50만 원</div></div>
+        <div class="arrow">→</div>
+        <div class="box after"><div class="lab">2027년</div><div class="val"><b>첫째 1,000만 원 · 둘째 1,200만 원 · 셋째 이상 1,500만 원</b>, 우대지역은 각 +500만 원(최대 2,000만 원). 현금으로 출생 후 1년간 분기별 4회 지급, 사용처·사용기한 제한 없음</div></div>
+      </div>
+      <div class="meta">
+        <div class="m"><div class="lab">대상</div><div class="val">2027년 1월 1일 이후 출생아. 2026년 12월 31일 이전 출생아는 현행 유지. 1~6월생은 기존 급여를 먼저 받고 2027년 7월 이후 차액을 일괄 정산</div></div>
+        <div class="m"><div class="lab">신청 기한</div><div class="val">세부 신청 방식 미발표(자동지급 체계와 연계 전망). 1~6월생은 기존 급여의 60일 규칙을 지켜야 함</div></div>
+        <div class="m"><div class="lab">신청처</div><div class="val">미발표. 주민센터·복지로 공지 확인 필요</div></div>
+      </div>
+      <div class="src">출처: 보건복지부 2026-08-28 발표 + 2026-12-03 예산 확정 · <a href="https://www.mohw.go.kr/board.es?mid=a10503010100&bid=0027&act=view&list_no=1492776">보건복지부 보도자료</a> · 정책브리핑 2026-12-04 <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148977274">korea.kr</a></div>
+    </article>
+
+    <article class="card" data-status="budget">
+      <div class="head"><h3>아동기본수당</h3><span class="status st-budget">예산 확정 · 법 개정 진행 중</span></div>
+      <p style="margin:0;color:#6B5D53;font-size:15px;">아동수당을 대체합니다. 절반은 지역사랑상품권 등이라는 점을 꼭 함께 보세요.</p>
+      <div class="ba">
+        <div class="box before"><div class="lab">2026년</div><div class="val">아동수당 월 10만 원(비수도권 10.5만 원, 인구감소지역 11만 원·특별 12만 원, 지역사랑상품권 지급 시 최대 13만 원 상당). 2026년 9세 미만에서 2027년 10세 미만으로 매년 1세씩 확대 중</div></div>
+        <div class="arrow">→</div>
+        <div class="box after"><div class="lab">2027년</div><div class="val"><b>월 20만 원(현금 10만 원 + 지역사랑상품권 등 10만 원)</b>, 우대지역 월 30만 원(현금 15만 원 + 상품권 15만 원). 13세 미만(13세 생일 달 전달)까지. <b>0~1세 가정양육 시 월 30만 원 현금 추가</b>(우대지역 가정양육 영아는 월 최대 60만 원)</div></div>
+      </div>
+      <div class="meta">
+        <div class="m"><div class="lab">대상</div><div class="val">2027년 1월 1일 이후 출생아부터 개편 적용(7월 지급 개시, 1~6월분 정산). 그 이전 출생아는 현행 아동수당 유지</div></div>
+        <div class="m"><div class="lab">신청 기한</div><div class="val">세부 신청 방식 미발표. 1~6월생은 기존 급여 신청 기한 준수 필요</div></div>
+        <div class="m"><div class="lab">신청처</div><div class="val">미발표. 주민센터·복지로 공지 확인 필요</div></div>
+      </div>
+      <div class="src">출처: 보건복지부 2026-12-03 예산 확정 · <a href="https://www.mohw.go.kr/board.es?mid=a10503010100&bid=0027&act=view&list_no=1492776">보건복지부 보도자료</a> · 현행 지역 추가금은 보건복지부 업무계획 2026-07-16 <a href="https://www.mohw.go.kr/board.es?mid=a10503010100&bid=0027&act=view&list_no=1491331&nPage=1">mohw.go.kr</a></div>
+    </article>
+
+    <article class="card" data-status="budget">
+      <div class="head"><h3>신청 방식: 자동지급으로 전환</h3><span class="status st-budget">법 개정 공포 · 시행 예정</span></div>
+      <div class="ba">
+        <div class="box before"><div class="lab">2026년</div><div class="val">보호자가 직접 신청. 출생일 포함 60일 내 신청해야 출생월부터 소급</div></div>
+        <div class="arrow">→</div>
+        <div class="box after"><div class="lab">2027년 1월 21일부터</div><div class="val">아동수당·부모급여·첫만남이용권 <b>신청 절차 폐지</b>. 출생신고 자료로 출생월부터 지급(계좌 확인 동의 절차는 남음). 2027년 1월 1~20일 출생아는 종전 규정(60일 규칙) 적용으로 알려짐</div></div>
+      </div>
+      <div class="meta">
+        <div class="m"><div class="lab">대상</div><div class="val">2027년 1월 21일 이후 출생아(부칙 기준)</div></div>
+        <div class="m"><div class="lab">신청 기한</div><div class="val">자동지급 대상은 신청 기한 없음. 단 출생신고와 계좌 확인 응답 필요</div></div>
+        <div class="m"><div class="lab">신청처</div><div class="val">출생신고(주민센터·전자가족관계등록), 지자체 안내</div></div>
+      </div>
+      <div class="src">출처: 보건복지부 2026-10-01 <a href="https://www.mohw.go.kr/board.es?mid=a10503010100&bid=0027&act=view&list_no=1492126">mohw.go.kr</a> · 하위법령 입법예고 2026-10-30~12-09 <a href="https://www.mohw.go.kr/board.es?mid=a10411010100&bid=0027&act=view&list_no=1492352">mohw.go.kr</a></div>
+    </article>
+
+    <article class="card" data-status="new">
+      <div class="head"><h3>혼인지원금 (신설)</h3><span class="status st-new">신설 · 하반기 신청 예정</span></div>
+      <div class="ba">
+        <div class="box before"><div class="lab">2026년</div><div class="val">없음</div></div>
+        <div class="arrow">→</div>
+        <div class="box after"><div class="lab">2027년</div><div class="val"><b>부부 100만 원(개인별 50만 원)</b>. 2027년 1월 1일 이후 혼인신고 부부 대상, 2027년 하반기부터 신청·지급 예정(사전절차 소요)</div></div>
+      </div>
+      <div class="meta">
+        <div class="m"><div class="lab">대상</div><div class="val">2027년 1월 1일 이후 혼인신고 부부. 연령 등 세부 요건은 발표 자료마다 표현이 달라 확정 공고 확인 필요</div></div>
+        <div class="m"><div class="lab">신청 기한</div><div class="val">하반기 공고 전</div></div>
+        <div class="m"><div class="lab">신청처</div><div class="val">미발표</div></div>
+      </div>
+      <div class="src">출처: 인구전략위원회 2026-12-22 · <a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794927">정책브리핑</a></div>
+    </article>
+
+    <article class="card" data-status="new">
+      <div class="head"><h3>고용보험 미적용자 육아수당 (신설)</h3><span class="status st-new">신설 · 공고 전</span></div>
+      <div class="ba">
+        <div class="box before"><div class="lab">2026년</div><div class="val">없음(출산급여 150만 원은 별도의 기존 제도)</div></div>
+        <div class="arrow">→</div>
+        <div class="box after"><div class="lab">2027년</div><div class="val"><b>총 150만 원</b>(정부안 월 50만 원 × 3개월). 2027년 예산 93억 원, 약 6,100명 규모. 0세 자녀를 둔 여성(출산 전년도 소득 240만 원 이상), 고용보험 가입 노무제공자·예술인은 남녀 모두</div></div>
+      </div>
+      <div class="meta">
+        <div class="m"><div class="lab">대상</div><div class="val">1인 자영업자·특고·프리랜서 등 고용보험 밖에서 일하는 부모</div></div>
+        <div class="m"><div class="lab">신청 기한</div><div class="val">공고 전이라 아직 신청 창구가 없음. 2027년 6월 시행 예정으로 안내됨</div></div>
+        <div class="m"><div class="lab">신청처</div><div class="val">미발표. 고용노동부 공고 대기</div></div>
+      </div>
+      <div class="src">출처: 고용노동부 2027년 예산 국회 의결 자료 2026-12-03 <a href="https://moel.go.kr/common/downloadFile.do?file_seq=20261200428&bbs_seq=20348&bbs_id=12&file_ext=pdf">moel.go.kr (PDF)</a> · 카드뉴스 2026-12-15 <a href="https://moel.go.kr/news/cardinfo/view.do?bbs_seq=20261200686">moel.go.kr</a></div>
+    </article>
+
+    <article class="card" data-status="new">
+      <div class="head"><h3>출산전후휴가 급여, 저소득 가구 추가지원</h3><span class="status st-new">2027년 6월 시행 예정</span></div>
+      <div class="ba">
+        <div class="box before"><div class="lab">2026년</div><div class="val">통상임금 100%, 상한 30일 기준 220만 원</div></div>
+        <div class="arrow">→</div>
+        <div class="box after"><div class="lab">2027년</div><div class="val">근로·자녀장려금 수급 가구는 <b>무급기간(단태아 30일 기준) 상한 없이 통상임금 100% 보장</b>. 예: 통상임금 300만 원이면 225만 원 + 75만 원 = 300만 원</div></div>
+      </div>
+      <div class="meta">
+        <div class="m"><div class="lab">대상</div><div class="val">근로·자녀장려금을 받는 가구의 근로자</div></div>
+        <div class="m"><div class="lab">신청 기한</div><div class="val">휴가 시작 후 1개월부터 휴가 종료 후 12개월 이내(제척기간)</div></div>
+        <div class="m"><div class="lab">신청처</div><div class="val">고용24·관할 고용센터</div></div>
+      </div>
+      <div class="src">출처: 고용노동부 카드뉴스 2026-12-15 <a href="https://moel.go.kr/news/cardinfo/view.do?bbs_seq=20261200689">moel.go.kr</a> · 신청 기한은 고용24 <a href="https://m.work24.go.kr/cm/c/f/1100/selecSystInfo.do?systId=SI00000407&systClId=SC00000296">work24.go.kr</a></div>
+    </article>
+
+    <article class="card" data-status="pending">
+      <div class="head"><h3>출산전후휴가 급여 상한 인상</h3><span class="status st-pending">행정예고 단계 · 확정 전</span></div>
+      <div class="ba">
+        <div class="box before"><div class="lab">2026년</div><div class="val">30일 기준 220만 원(90일 660만 원). 배우자 출산전후휴가 급여는 20일 상한 1,684,210원</div></div>
+        <div class="arrow">→</div>
+        <div class="box after"><div class="lab">2027년 (예고안)</div><div class="val"><b>225만 원(90일 675만 원)으로 인상 행정예고</b>(2026-12-18 공고, 의견 제출 12-28까지). 확정 고시 전이며, 배우자 상한은 자료마다 1,722,400원 / 1,722,480원으로 달라 미확정</div></div>
+      </div>
+      <div class="meta">
+        <div class="m"><div class="lab">대상</div><div class="val">고용보험 가입 근로자(배우자 급여는 우선지원대상기업)</div></div>
+        <div class="m"><div class="lab">신청 기한</div><div class="val">휴가 종료 후 12개월 이내</div></div>
+        <div class="m"><div class="lab">신청처</div><div class="val">고용24·고용센터</div></div>
+      </div>
+      <div class="src">행정예고 사실은 2차 자료로 확인돼 고용노동부 입법·행정예고 원문 대조가 필요합니다. 현행 상한은 고용24 안내 기준입니다.</div>
+    </article>
+
+    <article class="card" data-status="same">
+      <div class="head"><h3>육아휴직 급여</h3><span class="status st-same">상한 인상 발표 없음 · 현행 유지</span></div>
+      <div class="ba">
+        <div class="box before"><div class="lab">2026년</div><div class="val">1~3개월 통상임금 100% 상한 250만 원, 4~6개월 100% 상한 200만 원, 7개월부터 80% 상한 160만 원. 6+6 부모함께 최대 450만 원, 한부모 첫 3개월 상한 300만 원</div></div>
+        <div class="arrow">→</div>
+        <div class="box after"><div class="lab">2027년</div><div class="val">상한 인상 공식 발표가 없어 <b>현행 유지로 안내</b>. 2027년 예산 3조 5,016억 원 편성. 남성 육아휴직 사업주 인센티브는 월 10만 원에서 20만 원으로 인상(사업주 대상)</div></div>
+      </div>
+      <div class="meta">
+        <div class="m"><div class="lab">대상</div><div class="val">고용보험 피보험단위기간 180일 이상, 육아휴직 30일 이상 사용</div></div>
+        <div class="m"><div class="lab">신청 기한</div><div class="val">휴직 시작 1개월 후부터 종료 후 12개월 이내</div></div>
+        <div class="m"><div class="lab">신청처</div><div class="val">고용24·고용센터</div></div>
+      </div>
+      <div class="src">출처: 고용24 <a href="https://m.work24.go.kr/cm/c/f/1100/selecSystInfo.do?systId=SI00000402">work24.go.kr</a> · 고용노동부 2027년 예산 자료 2026-12-03</div>
+    </article>
+
+    <article class="card" data-status="same">
+      <div class="head"><h3>단기 육아휴직</h3><span class="status st-same">2026-08-20 시행 · 2027년 첫 겨울방학 시즌</span></div>
+      <div class="ba">
+        <div class="box before"><div class="lab">2026년</div><div class="val">2026년 8월 신설</div></div>
+        <div class="arrow">→</div>
+        <div class="box after"><div class="lab">내용</div><div class="val">연 1회 <b>1주 또는 2주</b>. 휴원·휴교·방학·자녀 입원·감염병 사유. 전체 육아휴직 기간에서 차감되고 분할 횟수에는 포함되지 않음</div></div>
+      </div>
+      <div class="meta">
+        <div class="m"><div class="lab">대상</div><div class="val">만 8세 이하 또는 초등 2학년 이하 자녀를 둔 근로자</div></div>
+        <div class="m"><div class="lab">신청 기한</div><div class="val">방학 사유는 시작 30일 전 사업주에게 신청, 긴급 사유는 개시예정일까지 가능</div></div>
+        <div class="m"><div class="lab">신청처</div><div class="val">사업주에게 신청, 급여는 고용24</div></div>
+      </div>
+      <div class="src">출처: 고용노동부 민원상담·남녀고용평등법 시행령 제11조 <a href="https://www.law.go.kr/lsLinkCommonInfo.do%3FlspttninfSeq=71235&chrClsCd=010202">law.go.kr</a></div>
+    </article>
+
+    <article class="card" data-status="same">
+      <div class="head"><h3>배우자 출산전후휴가</h3><span class="status st-same">일수·기간 변경 발표 없음</span></div>
+      <div class="ba">
+        <div class="box before"><div class="lab">2026년</div><div class="val">20일 유급. 2026-09-18부터 출산예정일 50일 전부터 출산 후 120일까지 사용 가능, 3회 분할</div></div>
+        <div class="arrow">→</div>
+        <div class="box after"><div class="lab">2027년</div><div class="val">일수·기간 변경 발표 없음(급여 상한만 행정예고 단계)</div></div>
+      </div>
+      <div class="meta">
+        <div class="m"><div class="lab">대상</div><div class="val">배우자가 임신·출산한 근로자</div></div>
+        <div class="m"><div class="lab">신청 기한</div><div class="val">출산한 날부터 120일이 지나면 사용 불가. 급여 신청은 종료 후 12개월 이내</div></div>
+        <div class="m"><div class="lab">신청처</div><div class="val">회사에 문서 고지, 급여는 고용24</div></div>
+      </div>
+      <div class="src">출처: 고용노동부 민원상담 <a href="https://moel.go.kr/minwon/fastcounsel/fastcounselView.do?inetDcssMngId=202611111144384160105">moel.go.kr</a></div>
+    </article>
+
+    <article class="card" data-status="budget">
+      <div class="head"><h3>산모·신생아 건강관리 (산후도우미)</h3><span class="status st-budget">2027년 가격표 게시</span></div>
+      <div class="ba">
+        <div class="box before"><div class="lab">2026년</div><div class="val">단태아 1일 서비스 가격 146,400원. 첫째 표준형(10일) 본인부담 가형 29.9만 원·통합형(중위소득 150% 이하) 46.2만 원·라형(예외지원) 70만 원</div></div>
+        <div class="arrow">→</div>
+        <div class="box after"><div class="lab">2027년</div><div class="val">1일 <b>151,200원</b>. 첫째 표준형 본인부담 가형 30.9만 원·통합형 47.7만 원·라형 72.3만 원(정부지원금도 인상). 소득 판정선은 기준중위소득 6.7% 인상으로 함께 오를 전망이나 2027년 건강보험료 판정표는 보건소 확인 필요</div></div>
+      </div>
+      <div class="meta">
+        <div class="m"><div class="lab">대상</div><div class="val">수급·차상위, 기준중위소득 150% 이하, 150% 초과 예외지원(둘째 이상 등 지자체 기준)</div></div>
+        <div class="m"><div class="lab">신청 기한</div><div class="val">출산예정일 40일 전 ~ 출산일로부터 60일(유산·사산 확인일로부터 30일, 미숙아 퇴원일로부터 30일). 바우처 유효기간은 출산일로부터 90일</div></div>
+        <div class="m"><div class="lab">신청처</div><div class="val">관할 보건소 방문, 복지로 온라인</div></div>
+      </div>
+      <div class="src">출처: 강남구보건소 공식 안내(2026·2027 가격표 병기, 2026-12-23 열람) <a href="https://health.gangnam.go.kr/web/business/moja/sub20.do">health.gangnam.go.kr</a></div>
+    </article>
+
+    <article class="card" data-status="same">
+      <div class="head"><h3>저소득층 기저귀·조제분유</h3><span class="status st-same">단가 인상 발표 없음</span></div>
+      <div class="ba">
+        <div class="box before"><div class="lab">2026년</div><div class="val">기저귀 월 9만 원·조제분유 월 11만 원. 장애인·다자녀(2인 이상) 가구 소득 기준이 2026-07-01부터 중위소득 80%에서 100%로 완화</div></div>
+        <div class="arrow">→</div>
+        <div class="box after"><div class="lab">2027년</div><div class="val">단가 인상 발표 없음. 기준중위소득 6.7% 인상(4인 가구 649만 4,738원 → 692만 9,885원)으로 판정선 상승 전망, 2027년 판정표는 연초 고시·보건소 확인 필요</div></div>
+      </div>
+      <div class="meta">
+        <div class="m"><div class="lab">대상</div><div class="val">기초·차상위·한부모, 중위소득 100% 이하 장애인·다자녀 가구, 만 2세 미만 영아. 분유는 모유수유 불가 등 추가 사유 필요</div></div>
+        <div class="m"><div class="lab">신청 기한</div><div class="val">출생일 포함 60일 내 신청 시 24개월분 모두 지원, 이후 신청은 신청일 기준. 만 2세 전날까지 신청 가능</div></div>
+        <div class="m"><div class="lab">신청처</div><div class="val">보건소·주민센터, 복지로</div></div>
+      </div>
+      <div class="src">출처: 정부24 <a href="https://www.gov.kr/portal/service/serviceInfo/WII000000500">gov.kr</a> (정부24 화면에는 아직 80%로 표기된 부분이 있어 보건소 기준 우선) · 강남구보건소 <a href="https://health.gangnam.go.kr/web/business/moja/sub10.do">health.gangnam.go.kr</a> · 기준중위소득 보건복지부 2026-07-28 <a href="https://mohw.go.kr/board.es?act=view&bid=0027&list_no=1491453&mid=a10503010100">mohw.go.kr</a></div>
+    </article>
+
+    <article class="card" data-status="same">
+      <div class="head"><h3>임신·출산 진료비 (국민행복카드)</h3><span class="status st-same">금액 변경 발표 없음</span></div>
+      <div class="ba">
+        <div class="box before"><div class="lab">2026년</div><div class="val">임신 1회당 100만 원(태아 1명당 100만 원, 쌍둥이 200만 원·세쌍둥이 300만 원), 분만취약지 +20만 원. 사용기간은 분만예정일(또는 출산일)로부터 2년</div></div>
+        <div class="arrow">→</div>
+        <div class="box after"><div class="lab">2027년</div><div class="val">금액 변경 공식 발표 없음. 2027년 예산 확정 자료에도 인상 항목이 없음</div></div>
+      </div>
+      <div class="meta">
+        <div class="m"><div class="lab">대상</div><div class="val">건강보험 가입자·피부양자 임산부(소득 무관)</div></div>
+        <div class="m"><div class="lab">신청 기한</div><div class="val">신청 전 진료비는 소급되지 않으므로 임신 확인 직후 신청 권장. 사용기한은 분만예정일 + 2년</div></div>
+        <div class="m"><div class="lab">신청처</div><div class="val">건강보험공단·정부24·카드사·보건소·행정복지센터</div></div>
+      </div>
+      <div class="src">출처: 정책브리핑/K-공감 안내 <a href="https://gonggam.korea.kr/newsContentView.es?mid=a12504000000&section_id=NCCD_HOPECONT_002&news_id=a12843bc-d874-40b7-a8bd-47f59b65a644">gonggam.korea.kr</a></div>
+    </article>
+
+    <div class="note-box">
+      <h3>영아수당은 따로 없어요</h3>
+      <ul>
+        <li>영아수당은 부모급여로 통합·대체된 명칭이라 별도 제도가 없습니다. 부모급여와 별개로 쓰면 오류예요. (보건복지부 부모급여 안내 기준)</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="deadlines">
+    <h2>신청 마감 규칙, 계산 기준<span class="dot">.</span></h2>
+    <p class="sec-lead">혜택마다 기준일이 다릅니다. "출생일 포함"인지 "종료 후"인지가 핵심이에요.</p>
+    <div class="rows">
+      <div class="row">
+        <div class="rn">부모급여·아동수당</div>
+        <div class="rd">2027년 1월 20일 이전 출생아는 출생일 <b>포함 60일 이내</b> 신청 시 출생월부터 소급. <span class="calc-f">마감 = 출생일 + 59일</span> (예: 2026-10-25생 → 2026-12-23이 60일째)
+        <span class="miss">놓치면 신청한 달부터만 지급되고 이전 달분은 소멸합니다.</span></div>
+      </div>
+      <div class="row">
+        <div class="rn">기저귀·조제분유</div>
+        <div class="rd">출생일 포함 60일 이내 신청 시 24개월분 전부. <span class="calc-f">마감 = 출생일 + 59일</span>
+        <span class="miss">놓치면 신청일 기준 잔여 기간만 지원됩니다.</span></div>
+      </div>
+      <div class="row">
+        <div class="rn">첫만남이용권</div>
+        <div class="rd">신청 기한보다 <b>사용 기한</b>이 중요합니다. 출생일로부터 2년 이내 신청·사용. <span class="calc-f">사용 마감 = 출생일 + 2년</span> (예: 2024-12-23생은 2026-12-23 전후 소멸 임박)
+        <span class="miss">놓치면 잔액이 소멸합니다.</span></div>
+      </div>
+      <div class="row">
+        <div class="rn">임신·출산 진료비</div>
+        <div class="rd">사용기간은 카드 수령일부터 <b>분만예정일(또는 출산일)부터 2년</b>. <span class="calc-f">마감 = 분만예정일 + 2년</span>
+        <span class="miss">놓치면 잔액 소멸, 신청 전 진료비는 소급되지 않습니다.</span></div>
+      </div>
+      <div class="row">
+        <div class="rn">산모·신생아 건강관리</div>
+        <div class="rd"><b>출산예정일 40일 전 ~ 출산일로부터 60일</b> 신청, 바우처는 출산일로부터 90일 이내 사용(삼태아 이상 연장 100일). <span class="calc-f">신청 마감 = 출산일 + 60일, 사용 마감 = 출산일 + 90일</span>
+        <span class="miss">놓치면 신청·사용이 불가합니다. 옛 복지로 안내에는 "출산 후 30일"로 적힌 자료가 남아 있어 혼선 주의 — 2026년 지자체 보건소 안내는 60일입니다.</span></div>
+      </div>
+      <div class="row">
+        <div class="rn">배우자 출산전후휴가</div>
+        <div class="rd">출산예정일 50일 전부터 사용 가능, <b>출산한 날부터 120일</b>이 지나면 사용 불가, 3회 분할. <span class="calc-f">사용 마감 = 출산일 + 120일</span>
+        <span class="miss">놓치면 휴가가 소멸합니다.</span></div>
+      </div>
+      <div class="row">
+        <div class="rn">출산전후휴가·육아휴직·배우자 휴가 급여</div>
+        <div class="rd"><b>휴가/휴직 종료 후 12개월 이내</b> 신청(제척기간). <span class="calc-f">마감 = 종료일 + 12개월</span>
+        <span class="miss">놓치면 급여 전액이 부지급됩니다.</span></div>
+      </div>
+      <div class="row">
+        <div class="rn">육아휴직 (회사 신청)</div>
+        <div class="rd">원칙 <b>개시예정일 30일 전</b>, 유산·조산 위험 등 7일 전, 단기 긴급 사유는 당일까지. <span class="calc-f">마감 = 개시일 − 30일</span>
+        <span class="miss">늦으면 사업주가 신청일부터 30일 이내로 개시일을 지정할 수 있어 희망일이 보장되지 않습니다.</span></div>
+      </div>
+      <div class="row">
+        <div class="rn">출생신고</div>
+        <div class="rd">출생 후 1개월 이내. 자동지급의 출발점입니다. <span class="calc-f">마감 = 출생일 + 1개월</span>
+        <span class="miss">늦으면 과태료와 급여 지급 지연이 생깁니다.</span></div>
+      </div>
+    </div>
+    <div class="note-box">
+      <h3>신청처 공통</h3>
+      <ul>
+        <li>부모급여·아동수당·첫만남이용권은 읍·면·동 행정복지센터, 복지로, 정부24 행복출산 원스톱(출생신고와 동시 신청 가능)에서 신청합니다. <a href="https://m.gov.kr/portal/service/serviceInfo/174000000029">정부24 행복출산 안내</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="regions">
+    <h2>지역별 출산지원금, 대표 사례<span class="dot">.</span></h2>
+    <p class="sec-lead">국가 지원과 별개로 지자체 조례·예산에 따라 금액·거주 요건·기한이 전부 다릅니다. 아래는 대표 사례일 뿐이니 거주지 시·군·구 공고 확인이 필요해요.</p>
+    <div class="region-grid">
+      <div class="region">
+        <h3>서울</h3>
+        <p>서울형 산후조리경비 첫째 100만 원·둘째 120만 원·셋째 이상 150만 원 바우처, 임산부 교통비 70만~100만 원.</p>
+        <p>신청일 기준 서울 90일 이상 계속 거주(2026-07-01부터), 산후조리경비는 출산 후 180일 이내 신청, 사용은 출산일로부터 1년이 되는 달 말일까지, 서울 소재 가맹점에서 사용.</p>
+        <div class="src">출처: 서울시 탄생육아 몽땅정보통 <a href="https://umppa.seoul.go.kr/hmpg/life/cycl/lifeCyclInfoDetail.do?sys_name=biz&doc_id=58D83411277E40D1BFF6255A10CBCDD5">umppa.seoul.go.kr</a></div>
+      </div>
+      <div class="region">
+        <h3>인천</h3>
+        <p>천사지원금 1~7세 연 120만 원(총 840만 원, 인천e음 포인트).</p>
+        <p>생일 기준 인천 1년 이상 거주, <b>생일 이후 120일 이내</b> 신청(최초 1회 후 자동지급), 정부24에서 신청.</p>
+        <div class="src">출처: 인천시(2026-11-26 업데이트) <a href="https://www.incheon.go.kr/welfare/WE020327">incheon.go.kr</a></div>
+      </div>
+      <div class="region">
+        <h3>경기</h3>
+        <p>도 산후조리비 출생아 1인당 50만 원 지역화폐.</p>
+        <p>2026년 9월 종료 발표 후 추경 복원 등 변동이 컸고, 2027년 본예산안은 6개월분(2027년 6월 출생아까지) 편성으로 보도됐습니다. <b>하반기 출생아 지원 여부는 미확정</b>이라 경기민원24·도 공지 확인이 필수예요.</p>
+        <div class="src">출처: 뉴시스 2026-11-20 보도 <a href="https://mobile.newsis.com/view_amp.html?ar_id=NISX20261120_0003877272">newsis.com</a></div>
+      </div>
+      <div class="region">
+        <h3>우대지역 (국가 개편)</h3>
+        <p>아이맞이지원금 +500만 원, 아동기본수당 월 +10만 원.</p>
+        <p><b>어느 지역이 우대지역인지 명단이 아직 공식 발표되지 않았습니다.</b> 행정안전부 지방우대지수를 고려해 정할 예정이에요.</p>
+        <div class="src">출처: 보건복지부 2026-08-28 발표</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="unconfirmed">
+    <h2>아직 확정 아닌 것들<span class="dot">.</span></h2>
+    <p class="sec-lead">SNS에서 도는 금액 중 공식 확인이 안 되는 것들을 따로 모았어요.</p>
+
+    <div class="myth">
+      <p class="q"><span class="x">✕</span> "2027년부터 부모급여가 오른다 / 모든 아이 아동수당 20만 원"</p>
+      <p>부정확합니다. 2026년 12월 31일 이전 출생아는 현행 유지, 개편은 2027년 1월 1일 이후 출생아부터이며 지급은 7월부터 시작합니다(1~6월생 정산).</p>
+    </div>
+    <div class="myth">
+      <p class="q"><span class="x">✕</span> "육아휴직급여 상한 300만 원으로 인상"</p>
+      <p>공식 발표를 찾지 못했습니다. 현행 250만 원·200만 원·160만 원이 유지되는 것으로 보고 있어요.</p>
+    </div>
+    <div class="myth">
+      <p class="q"><span class="x">△</span> 출산전후휴가 상한 225만 원, 배우자 상한 약 172만 원</p>
+      <p>행정예고 단계로 확정 고시 전입니다. 배우자 상한은 자료 간 금액이 달라(1,722,400원 vs 1,722,480원) 확정 고시를 기다려야 해요.</p>
+    </div>
+    <div class="myth">
+      <p class="q"><span class="x">△</span> 고용보험 미적용자 육아수당 150만 원, 혼인지원금 100만 원</p>
+      <p>예산·정책 발표는 있으나 신청 창구·세부 요건 공고 전입니다. 아직 신청할 수 없어요.</p>
+    </div>
+    <div class="myth">
+      <p class="q"><span class="x">✕</span> 임신·출산 진료비 인상, 기저귀·분유 단가 인상, 산후도우미 소득기준 완화</p>
+      <p>공식 발표를 찾지 못했습니다. 산후도우미 2027년 가격표는 지자체 보건소에 게시됐으나 건강보험료 판정표는 확인이 필요해요.</p>
+    </div>
+    <div class="myth">
+      <p class="q"><span class="x">△</span> 경기도 산후조리비 2027년 하반기, 서울시 2027년 금액</p>
+      <p>지자체 예산·공고 확정 전입니다.</p>
+    </div>
+
+    <div class="note-box warn-box">
+      <h3>아직 확인이 안 된 것 (열린 질문)</h3>
+      <ul>
+        <li>아동기본수당·아이맞이지원금의 법적 확정: 예산은 2026-12-02 확정, 아동수당법 개정안은 12-21 법제사법위원회 통과·본회의 의결 전으로 보도됨(2026-12-22 기준). 정확한 국회 단계와 본회의 일정은 국회 의안정보 원문 대조가 필요합니다.</li>
+        <li>우대지역 명단, 아이맞이지원금·아동기본수당 신청 방식·지급일 세부, 이사 시 기준, 혼인지원금 연령 요건, 육아수당 신청 공고 — 공식 발표 전입니다.</li>
+        <li>출산전후휴가 급여 상한 확정 고시 금액(행정예고 원문 직접 대조 못 함), 배우자 상한 정확한 금액.</li>
+        <li>2027년 산후도우미·기저귀 건강보험료 판정표, 경기도 산후조리비 2027년 하반기 운영, 서울시 주거비 12-31 마감 공고 원문.</li>
+        <li>정부24 기저귀 안내의 80% 표기와 보건소 100% 기준의 불일치 — 보건소·복지로 최신 안내를 우선으로 판단했으나 중앙부처 화면 갱신 여부 확인이 필요합니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="sources">
+    <h2>출처<span class="dot">.</span></h2>
+    <p class="sec-lead">확인 기준일 2026년 12월 23일. 공식 출처 중심으로 수집했습니다.</p>
+    <ul class="sources">
+      <li>보건복지부, 2027년 예산 153조 3,397억 원 확정, 2026-12-03 — <a href="https://www.mohw.go.kr/board.es?mid=a10503010100&bid=0027&act=view&list_no=1492776">mohw.go.kr</a></li>
+      <li>보건복지부, 2027년 핵심 청년 예산 발표(양육지원급여 개편), 2026-08-28 — <a href="https://www.mohw.go.kr/board.es?mid=a10503010100&bid=0027&act=view&list_no=1491722">mohw.go.kr</a></li>
+      <li>대한민국 정책브리핑, 내년 복지예산 153조 원, 2026-12-04 — <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148977274">korea.kr</a></li>
+      <li>보건복지부, 복지급여 신청주의 개선 6법, 2026-10-01 / 하위법령 입법예고 2026-10-30 — <a href="https://www.mohw.go.kr/board.es?mid=a10503010100&bid=0027&act=view&list_no=1492126">mohw.go.kr</a>, <a href="https://www.mohw.go.kr/board.es?mid=a10411010100&bid=0027&act=view&list_no=1492352">mohw.go.kr</a></li>
+      <li>보건복지부, 2027년 기준중위소득 6.70% 인상, 2026-07-28 — <a href="https://mohw.go.kr/board.es?act=view&bid=0027&list_no=1491453&mid=a10503010100">mohw.go.kr</a></li>
+      <li>인구전략위원회, 2027년 꼭 챙겨야 할 인구정책 22선, 2026-12-22 — <a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794927">korea.kr</a></li>
+      <li>고용노동부, 2027년도 예산 국회 의결, 2026-12-03 — <a href="https://moel.go.kr/common/downloadFile.do?file_seq=20261200428&bbs_seq=20348&bbs_id=12&file_ext=pdf">moel.go.kr (PDF)</a></li>
+      <li>고용노동부 카드뉴스, 육아수당/출산전후휴가 급여, 2026-12-15 — <a href="https://moel.go.kr/news/cardinfo/view.do?bbs_seq=20261200686">moel.go.kr</a>, <a href="https://moel.go.kr/news/cardinfo/view.do?bbs_seq=20261200689">moel.go.kr</a></li>
+      <li>고용24 육아휴직급여·출산전후휴가급여 안내 — <a href="https://m.work24.go.kr/cm/c/f/1100/selecSystInfo.do?systId=SI00000402">work24.go.kr</a>, <a href="https://m.work24.go.kr/cm/c/f/1100/selecSystInfo.do?systId=SI00000407&systClId=SC00000296">work24.go.kr</a></li>
+      <li>정부24 첫만남이용권·기저귀조제분유·행복출산 안내 — <a href="https://www.gov.kr/portal/service/serviceInfo/135200005015">gov.kr</a>, <a href="https://www.gov.kr/portal/service/serviceInfo/WII000000500">gov.kr</a>, <a href="https://m.gov.kr/portal/service/serviceInfo/174000000029">gov.kr</a></li>
+      <li>강남구보건소 산모·신생아 건강관리/기저귀 안내(2027 가격표 포함) — <a href="https://health.gangnam.go.kr/web/business/moja/sub20.do">health.gangnam.go.kr</a>, <a href="https://health.gangnam.go.kr/web/business/moja/sub10.do">health.gangnam.go.kr</a></li>
+      <li>서울시 탄생육아 몽땅정보통 산후조리경비, 인천시 천사지원금 — <a href="https://umppa.seoul.go.kr/hmpg/life/cycl/lifeCyclInfoDetail.do?sys_name=biz&doc_id=58D83411277E40D1BFF6255A10CBCDD5">umppa.seoul.go.kr</a>, <a href="https://www.incheon.go.kr/welfare/WE020327">incheon.go.kr</a></li>
+      <li>2차 자료(상태 확인용): 아동수당법 개정안 국회 진행, 상한액 행정예고, 경기도 산후조리비 예산 보도 등 2026-12-14~12-22자 해설·보도</li>
+    </ul>
+  </section>
+
+  <footer>
+    <span class="handle">@ppoyopick.zip</span> · 예비 아빠의 출산 준비 노트<br />
+    금액과 기한은 2026년 12월 23일 확인 기준입니다. 신청 전 복지로·주민센터·보건소에서 한 번 더 확인하세요.
+  </footer>
+</div>
+
+<script>
+(function () {
+  var WEEK = ["일", "월", "화", "수", "목", "금", "토"];
+  function fmt(d) {
+    return d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() + "일 (" + WEEK[d.getDay()] + ")";
+  }
+  function addDays(d, n) {
+    var r = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    r.setDate(r.getDate() + n);
+    return r;
+  }
+  function addMonths(d, n) {
+    var r = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    r.setMonth(r.getMonth() + n);
+    if (r.getDate() !== d.getDate()) r.setDate(0); // 없는 날짜면 그 달 말일
+    return r;
+  }
+  function dday(d) {
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var diff = Math.round((d - today) / 86400000);
+    if (diff > 0) return "오늘부터 " + diff + "일 남음";
+    if (diff === 0) return "오늘이 마감일";
+    return Math.abs(diff) + "일 지남";
+  }
+
+  var input = document.getElementById("birthDate");
+  var btn = document.getElementById("calcBtn");
+  var out = document.getElementById("calcResult");
+
+  function calculate() {
+    if (!input.value) {
+      out.className = "show";
+      out.innerHTML = '<div class="verdict"><p class="vt">날짜를 먼저 넣어 주세요</p><p>출생일이나 출산예정일을 선택하면 마감일이 계산됩니다.</p></div>';
+      return;
+    }
+    var parts = input.value.split("-");
+    var birth = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+    var boundary = new Date(2027, 0, 1);      // 2027-01-01
+    var autoStart = new Date(2027, 0, 21);    // 2027-01-21
+    var verdictTitle, verdictBody;
+
+    if (birth >= autoStart) {
+      verdictTitle = "자동지급 대상이에요";
+      verdictBody = "2027년 1월 21일 이후 출생이라 아동수당·부모급여·첫만남이용권은 신청 없이 출생신고 자료로 지급됩니다. 개편 급여(아동기본수당·아이맞이지원금) 대상이고, 지급은 2027년 7월부터 시작돼 1~6월분은 정산됩니다. 산후도우미·기저귀·진료비·휴가 급여·지자체 지원은 여전히 직접 신청해야 해요.";
+    } else if (birth >= boundary) {
+      verdictTitle = "개편 대상이지만, 직접 신청해야 해요";
+      verdictBody = "2027년 1월 1~20일 출생은 자동지급 시행 전이라 종전 규정대로 출생일 포함 60일 내 직접 신청해야 출생월부터 받습니다. 개편 급여 대상이며, 기존 급여를 먼저 받고 2027년 7월 이후 차액이 정산됩니다.";
+    } else {
+      verdictTitle = "현행 제도가 유지돼요";
+      verdictBody = "2026년 12월 31일 이전 출생은 개편 급여 대상이 아닙니다. 부모급여·아동수당·첫만남이용권 현행 제도로, 출생일 포함 60일 내 신청해야 출생월부터 소급됩니다.";
+    }
+
+    var items = [
+      { name: "출생신고 마감", date: addMonths(birth, 1), rule: "출생일 + 1개월. 자동지급의 출발점" },
+      { name: "부모급여·아동수당 60일 소급 마감", date: addDays(birth, 59), rule: "출생일 포함 60일째 (2027-01-21 이후 출생은 자동지급이라 해당 없음)" },
+      { name: "기저귀·조제분유 24개월분 마감", date: addDays(birth, 59), rule: "출생일 포함 60일 내 신청 시 24개월분 전부" },
+      { name: "산후도우미 신청 마감", date: addDays(birth, 60), rule: "출산예정일 40일 전부터 출산일 + 60일까지 신청" },
+      { name: "산후도우미 바우처 사용 마감", date: addDays(birth, 90), rule: "출산일 + 90일 (삼태아 이상 100일)" },
+      { name: "배우자 출산전후휴가 사용 마감", date: addDays(birth, 120), rule: "출산일 + 120일, 3회 분할 가능" },
+      birth >= boundary
+        ? { name: "아이맞이지원금 지급 기간", date: addMonths(birth, 12), rule: "출생 후 1년간 분기별 4회 현금 지급, 사용기한 제한 없음 (세부 신청 방식 미발표)" }
+        : { name: "첫만남이용권 사용 마감", date: addMonths(birth, 24), rule: "출생일 + 2년. 잔액은 소멸" },
+      { name: "임신·출산 진료비 사용 마감", date: addMonths(birth, 24), rule: "분만예정일(또는 출산일) + 2년 기준" }
+    ];
+
+    var html = '<div class="verdict"><p class="vt">' + verdictTitle + '</p><p>' + verdictBody + "</p></div>";
+    html += '<div class="dl">';
+    for (var i = 0; i < items.length; i++) {
+      html += '<div class="d"><div class="name">' + items[i].name + '</div>' +
+        '<div class="date">' + fmt(items[i].date) + '</div>' +
+        '<div class="dday">' + dday(items[i].date) + '</div>' +
+        '<div class="rule">' + items[i].rule + "</div></div>";
+    }
+    html += "</div>";
+    html += '<p class="hint">휴가·육아휴직 급여는 종료일 + 12개월이 마감이라 종료일이 정해지면 따로 계산하세요. 지자체 지원금은 거주지 공고 기준이 따로 있습니다.</p>';
+    out.innerHTML = html;
+    out.className = "show";
+  }
+
+  btn.addEventListener("click", calculate);
+  input.addEventListener("change", calculate);
+
+  var filterBtns = document.querySelectorAll(".filters button");
+  var cards = document.querySelectorAll("#changes .card");
+  filterBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      filterBtns.forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+      b.setAttribute("aria-pressed", "true");
+      var f = b.getAttribute("data-filter");
+      cards.forEach(function (c) {
+        c.style.display = (f === "all" || c.getAttribute("data-status") === f) ? "" : "none";
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
